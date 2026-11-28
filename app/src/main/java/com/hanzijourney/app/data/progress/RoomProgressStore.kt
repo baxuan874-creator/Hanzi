@@ -2,6 +2,7 @@ package com.hanzijourney.app.data.progress
 
 import androidx.room.withTransaction
 import com.hanzijourney.app.data.local.DailyMissionEntity
+import com.hanzijourney.app.data.local.FavoriteWordEntity
 import com.hanzijourney.app.data.local.HanziDatabase
 import com.hanzijourney.app.data.local.LearnedWordEntity
 import com.hanzijourney.app.data.local.ReviewItemEntity
@@ -56,6 +57,10 @@ class RoomProgressStore(private val database: HanziDatabase) : ProgressStore {
     override suspend fun unlockAchievement(achievementId: String, at: Long): Boolean =
         dao.insertAchievement(UserAchievementEntity(achievementId, at)) != -1L
 
+    override suspend fun setFavorite(vocabularyId: String, favorite: Boolean, at: Long) {
+        if (favorite) dao.insertFavorite(FavoriteWordEntity(vocabularyId, at)) else dao.deleteFavorite(vocabularyId)
+    }
+
     override suspend fun getReviewItem(vocabularyId: String): ReviewItem? = dao.getReviewItem(vocabularyId)?.toDomain()
     override suspend fun saveReviewItem(item: ReviewItem) { dao.upsertReviewItem(item.toEntity()) }
     override suspend fun createReviewItem(item: ReviewItem): Boolean = dao.insertReviewItem(item.toEntity()) != -1L
@@ -76,6 +81,9 @@ class RoomProgressStore(private val database: HanziDatabase) : ProgressStore {
     override fun observeUnlockedAchievementIds(): Flow<Set<String>> = dao.observeAchievementIds().map { it.toSet() }
 
     private fun DailyMissionEntity.toDomain() = DailyMission(missionId, localDate, type, target, progress, rewardXp, completedAt)
+    override fun observeLearnedWordIds(): Flow<Set<String>> = dao.observeLearnedWordIds().map { it.toSet() }
+    override fun observeFavoriteIds(): Flow<Set<String>> = dao.observeFavoriteIds().map { it.toSet() }
+    override fun observeReviewItem(vocabularyId: String): Flow<ReviewItem?> = dao.observeReviewItem(vocabularyId).map { it?.toDomain() }
     override fun observeDueCount(now: Long): Flow<Int> = dao.observeDueCount(now)
     override fun observeTotalReviews(): Flow<Int> = dao.observeTotalReviews()
 

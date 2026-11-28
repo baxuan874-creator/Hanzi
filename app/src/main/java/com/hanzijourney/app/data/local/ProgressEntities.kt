@@ -58,3 +58,6 @@ data class ReviewItemEntity(
     val createdAt: Long
 )
 
+@Entity(tableName = "favorite_word")
+data class FavoriteWordEntity(@PrimaryKey val vocabularyId: String, val addedAt: Long)
+

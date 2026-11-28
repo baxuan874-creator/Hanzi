@@ -1,14 +1,18 @@
 # HANDOFF — HANZI JOURNEY
 
 Date: 2026-11-28
-Project version: 0.0.11-phase5
+Project version: 0.0.12-phase5
 
 ## Current phase and task
-- Phase 5, Task 1 xong về mã (chưa xác nhận build): ôn tập (lịch, phiên flashcard, XP ôn, thành tích 100 lượt ôn, thẻ đến hạn ở Trang chủ). Phase 4 (Task 1–2): người dùng báo Actions xanh.
+- Phase 5, Task 2 xong về mã (chưa xác nhận build): tab Từ vựng (tìm kiếm, bộ lọc, chi tiết, yêu thích). Phase 5 Task 1 (ôn tập): người dùng báo Actions xanh và đã test thành công.
 
 ## Completed
 - Phase 0–2: xong, Actions xanh. Phase 3 Task 1 (trình học v1): Actions xanh, người dùng đã thử bài 004 trên máy (Redmi 15C).
 - Phase 3 Task 2: trộn đáp án (ExerciseOptions + ExerciseOptionsTest), giao diện lớn hơn/đỡ trống (PracticeStep, LessonScreen, LessonSteps, LessonLayout.CenteredScroll), dấu ✓/✗, thanh tiến độ tự vẽ, màu container trong Theme, nền trang trí ScatteredIcons (emoji rải mờ, theo yêu cầu người dùng; bỏ ý tưởng ảnh linh vật).
+
+## Files created / modified (Phase 5 Task 2)
+- Mới: domain/vocabulary/VocabularySearch.kt, ui/vocabulary/{VocabularyViewModel,WordDetailViewModel}.kt, ui/screens/WordDetailScreen.kt, test domain/vocabulary/VocabularySearchTest.kt, docs/VOCABULARY.md.
+- Sửa: ContentDao (getAllVocabulary), ContentRepository (allVocabulary), HanziDatabase (v5 + MIGRATION_4_5), ProgressEntities/ProgressDao (favorite_word, observe*), ProgressStore/RoomProgressStore/ProgressRepository (favorite, learned ids, review item), VocabularyScreen (viết lại), HanziAppRoot (word/{wordId}), strings.xml, ProgressRepositoryTest, version 0.0.12.
 
 ## Files created / modified (Phase 5 Task 1)
 - Mới: domain/review/{ReviewScheduler,ReviewSession}.kt, ui/review/ReviewViewModel.kt, ui/components/DueReviewCard.kt, test domain/review/{ReviewSchedulerTest,ReviewSessionTest}.kt, docs/REVIEW.md.
@@ -38,7 +42,8 @@ Project version: 0.0.11-phase5
 ## Known issues
 - Migration Room 1→2 chưa có test nâng cấp trên máy (cần instrumented test, dự kiến Phase 7); nếu app crash khi mở sau khi cài đè bản cũ, đó là chỗ đầu tiên cần xem (thử xóa dữ liệu app để xác nhận).
 - Chưa có XP checkpoint, khóa bài theo prerequisite.
-- Migration 3→4 (có INSERT...SELECT bù review_item từ learned_word) chưa test trên máy. Tab Từ vựng vẫn là màn trống (Phase 5 Task 2). Đánh giá ôn là tự chấm.
+- Migration 4→5 (chỉ thêm bảng favorite_word) chưa test trên máy. Chưa có âm thanh phát âm trong chi tiết từ (Phase 6). Từ điển chỉ có 12 từ của bài mẫu.
+- Migration 3→4 (có INSERT...SELECT bù review_item từ learned_word) chưa test trên máy. Đánh giá ôn là tự chấm.
 - Migration 2→3 cũng chưa test trên máy. Bài học xong ở bản 0.0.9 chưa có dòng trong learned_word (học lại để bù).
 - Emoji nền phụ thuộc font emoji của máy (máy rất cũ có thể hiện ô vuông); chưa xem thực tế trên máy.
 - Chưa có listening; chưa lưu tiến độ; chưa âm thanh.
@@ -48,7 +53,7 @@ Project version: 0.0.11-phase5
 - Android Native / Kotlin / Compose; Vietnamese-first; gamified UI; HSK 3.0 track; không AI/backend/API trả phí/login/ads/Premium; offline-first.
 
 ## Exact next task
-- Xác nhận Actions xanh cho 0.0.11; cài đè (không crash); học bài (hoặc dùng bài đã học: từ đã học ở 0.0.10 được bù vào lịch, đến hạn ngay) rồi vào tab Ôn tập: phiên ôn chạy, hiện đáp án rồi chọn Nhớ/Chưa nhớ, kết quả +XP, đóng/mở app thì lịch còn. Trang chủ có thẻ đến hạn. Sau đó Phase 5, Task 2: tab Từ vựng (tìm kiếm Hanzi/Pinyin/nghĩa, chi tiết từ, yêu thích).
+- Xác nhận Actions xanh cho 0.0.12; cài đè (không crash); tab Từ vựng: lọc Đã học/Tất cả/Yêu thích, gõ "ni hao", "xin chao", "你" đều ra kết quả đúng; mở chi tiết, bật/tắt yêu thích, thoát/mở app còn nguyên. Sau đó Phase 6 (Pinyin, Hanzi và âm thanh): bắt đầu bằng kiểm tra giấy phép dữ liệu nét chữ/âm thanh trước khi tích hợp bất cứ thứ gì.
 
 ## Context for next Claude session
 Read CLAUDE.md, docs/PRD.md, docs/PHASES.md and this file before changing code.

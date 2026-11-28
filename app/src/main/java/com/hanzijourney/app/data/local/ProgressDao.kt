@@ -86,4 +86,19 @@ interface ProgressDao {
 
     @Query("SELECT COALESCE(SUM(reviewCount), 0) FROM review_item")
     fun observeTotalReviews(): Flow<Int>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertFavorite(entity: FavoriteWordEntity): Long
+
+    @Query("DELETE FROM favorite_word WHERE vocabularyId = :id")
+    suspend fun deleteFavorite(id: String)
+
+    @Query("SELECT vocabularyId FROM favorite_word")
+    fun observeFavoriteIds(): Flow<List<String>>
+
+    @Query("SELECT vocabularyId FROM learned_word")
+    fun observeLearnedWordIds(): Flow<List<String>>
+
+    @Query("SELECT * FROM review_item WHERE vocabularyId = :id")
+    fun observeReviewItem(id: String): Flow<ReviewItemEntity?>
 }

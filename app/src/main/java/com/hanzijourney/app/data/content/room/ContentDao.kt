@@ -30,6 +30,7 @@ interface ContentDao {
     @Query("SELECT COUNT(*) FROM vocabulary WHERE reviewStatus != 'approved'") suspend fun countNotApproved(): Int
     @Query("SELECT * FROM lesson WHERE id = :id") suspend fun getLesson(id: String): LessonEntity?
     @Query("SELECT * FROM vocabulary WHERE id IN (:ids)") suspend fun getVocabulary(ids: List<String>): List<VocabularyEntity>
+    @Query("SELECT * FROM vocabulary ORDER BY id") suspend fun getAllVocabulary(): List<VocabularyEntity>
     @Query("SELECT * FROM grammar_point WHERE id IN (:ids)") suspend fun getGrammarPoints(ids: List<String>): List<GrammarPointEntity>
     @Query("SELECT * FROM exercise WHERE lessonId = :lessonId ORDER BY sortOrder")
     suspend fun getExercisesForLesson(lessonId: String): List<ExerciseEntity>

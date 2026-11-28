@@ -12,6 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * v1: CurriculumVersion. v2 (Phase 4): lesson progress, XP ledger, practice days.
  * v3 (Phase 4): daily missions, achievements, learned words.
  * v4 (Phase 5): review schedule (review_item).
+ * v5 (Phase 5): favourite words.
  */
 @Database(
     entities = [
@@ -22,9 +23,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         DailyMissionEntity::class,
         UserAchievementEntity::class,
         LearnedWordEntity::class,
-        ReviewItemEntity::class
+        ReviewItemEntity::class,
+        FavoriteWordEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class HanziDatabase : RoomDatabase() {
@@ -81,9 +83,16 @@ abstract class HanziDatabase : RoomDatabase() {
             }
         }
 
+        /** Adds favourite words without touching existing data. */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `favorite_word` (`vocabularyId` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`vocabularyId`))")
+            }
+        }
+
         fun create(context: Context): HanziDatabase =
             Room.databaseBuilder(context.applicationContext, HanziDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
     }
 }

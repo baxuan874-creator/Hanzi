@@ -30,6 +30,7 @@ private class FakeProgressStore : ProgressStore {
     val words = MutableStateFlow<Set<String>>(emptySet())
     val achievements = MutableStateFlow<Set<String>>(emptySet())
     val reviewItems = MutableStateFlow<Map<String, ReviewItem>>(emptyMap())
+    val favorites = MutableStateFlow<Set<String>>(emptySet())
 
     override suspend fun getLesson(lessonId: String) = lessons.value[lessonId]
     override suspend fun saveLesson(progress: LessonProgress) { lessons.value = lessons.value + (progress.lessonId to progress) }
@@ -54,6 +55,9 @@ private class FakeProgressStore : ProgressStore {
         achievements.value = achievements.value + achievementId
         return true
     }
+    override suspend fun setFavorite(vocabularyId: String, favorite: Boolean, at: Long) {
+        favorites.value = if (favorite) favorites.value + vocabularyId else favorites.value - vocabularyId
+    }
     override suspend fun getReviewItem(vocabularyId: String) = reviewItems.value[vocabularyId]
     override suspend fun saveReviewItem(item: ReviewItem) { reviewItems.value = reviewItems.value + (item.vocabularyId to item) }
     override suspend fun createReviewItem(item: ReviewItem): Boolean {
@@ -73,6 +77,9 @@ private class FakeProgressStore : ProgressStore {
     override fun observeLearnedWordCount(): Flow<Int> = words.map { it.size }
     override fun observeUnlockedAchievementIds(): Flow<Set<String>> = achievements
     override fun observeDueCount(now: Long): Flow<Int> = reviewItems.map { m -> m.values.count { it.dueAt <= now } }
+    override fun observeLearnedWordIds(): Flow<Set<String>> = words
+    override fun observeFavoriteIds(): Flow<Set<String>> = favorites
+    override fun observeReviewItem(vocabularyId: String): Flow<ReviewItem?> = reviewItems.map { it[vocabularyId] }
     override fun observeTotalReviews(): Flow<Int> = reviewItems.map { m -> m.values.sumOf { it.reviewCount } }
 }
 
@@ -307,6 +314,33 @@ class ProgressRepositoryTest {
         assertEquals(ReviewScheduler.SESSION_SIZE, batch.size)
         batch.forEach { due.recordReview("s1", it.vocabularyId, true) }
         assertEquals(xp + ReviewScheduler.SESSION_SIZE, store.observeTotalXp().first())
+    }
+
+    // ---- favourites and word info
+
+    @Test fun favouritesCanBeAddedAndRemoved() = runBlocking {
+        repo.setFavorite("w1", true)
+        repo.setFavorite("w2", true)
+        assertEquals(setOf("w1", "w2"), repo.observeFavoriteIds().first())
+        repo.setFavorite("w1", false)
+        assertEquals(setOf("w2"), repo.observeFavoriteIds().first())
+        repo.setFavorite("w2", true) // adding twice is harmless
+        assertEquals(setOf("w2"), repo.observeFavoriteIds().first())
+    }
+
+    @Test fun favouritesDoNotTouchXpOrSchedule() = runBlocking {
+        repo.setFavorite("w1", true)
+        assertEquals(0, store.observeTotalXp().first())
+        assertTrue(store.reviewItems.value.isEmpty())
+    }
+
+    @Test fun learnedWordIdsAndReviewInfoAreObservable() = runBlocking {
+        repo.completeLesson("l1", 12, 12, words(1..3), catalog)
+        assertEquals(setOf("w1", "w2", "w3"), repo.observeLearnedWordIds().first())
+        assertEquals(0, repo.observeReviewItem("w1").first()?.reviewCount)
+        assertEquals(null, repo.observeReviewItem("w9").first())
+        repo.recordReview("s1", "w1", true)
+        assertEquals(1, repo.observeReviewItem("w1").first()?.reviewCount)
     }
 
     // ---- snapshot

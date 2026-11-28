@@ -30,6 +30,9 @@ interface ProgressStore {
     /** Returns true only the first time the achievement is unlocked. */
     suspend fun unlockAchievement(achievementId: String, at: Long): Boolean
 
+    /** Adds or removes the word from the favourites. */
+    suspend fun setFavorite(vocabularyId: String, favorite: Boolean, at: Long)
+
     suspend fun getReviewItem(vocabularyId: String): ReviewItem?
     suspend fun saveReviewItem(item: ReviewItem)
 
@@ -48,5 +51,8 @@ interface ProgressStore {
     fun observeLearnedWordCount(): Flow<Int>
     fun observeUnlockedAchievementIds(): Flow<Set<String>>
     fun observeDueCount(now: Long): Flow<Int>
+    fun observeLearnedWordIds(): Flow<Set<String>>
+    fun observeFavoriteIds(): Flow<Set<String>>
+    fun observeReviewItem(vocabularyId: String): Flow<ReviewItem?>
     fun observeTotalReviews(): Flow<Int>
 }

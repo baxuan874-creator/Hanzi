@@ -53,6 +53,9 @@ class ContentRepository(private val dao: ContentDao) {
         return ids.mapNotNull { byId[it]?.toDto() }
     }
 
+    /** Every vocabulary entry in the imported content, in stable id order (for the dictionary). */
+    suspend fun allVocabulary(): List<VocabularyDto> = dao.getAllVocabulary().map { it.toDto() }
+
     suspend fun hasUnapprovedContent(): Boolean = dao.countNotApproved() > 0
 
     suspend fun loadLesson(lessonId: String): LessonContent? {

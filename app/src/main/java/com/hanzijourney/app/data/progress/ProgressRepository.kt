@@ -178,6 +178,14 @@ class ProgressRepository(
         }
     }
 
+    suspend fun setFavorite(vocabularyId: String, favorite: Boolean) {
+        store.setFavorite(vocabularyId, favorite, Instant.now(clock).toEpochMilli())
+    }
+
+    fun observeFavoriteIds(): Flow<Set<String>> = store.observeFavoriteIds()
+    fun observeLearnedWordIds(): Flow<Set<String>> = store.observeLearnedWordIds()
+    fun observeReviewItem(vocabularyId: String): Flow<ReviewItem?> = store.observeReviewItem(vocabularyId)
+
     fun observeCompletedLessonIds(): Flow<Set<String>> = store.observeCompletedLessonIds()
 
     fun observeSnapshot(): Flow<ProgressSnapshot> {

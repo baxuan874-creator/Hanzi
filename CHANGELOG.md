@@ -54,3 +54,6 @@
 ## 0.0.11-phase5 (chưa build)
 - Phase 5 / Task 1: ôn tập. ReviewScheduler (10 phút/1/3/7/14 ngày), ReviewSession (nhớ lại chủ động, từ quên quay lại một lần), bảng review_item (Room v4 + MIGRATION_3_4 có bù cho từ đã học), từ mới học tự vào lịch, ProgressRepository.recordReview/dueReviewItems/observeDueCount, XP ôn (1 XP/từ nhớ, khóa chống trùng, tối đa 10/phiên), thành tích 100 lượt ôn, màn Ôn tập (flashcard hai chiều, kết quả), thẻ "từ đến hạn" ở Trang chủ, lối tắt "Ôn ngay". Test: ReviewSchedulerTest, ReviewSessionTest, thêm 10 ca ôn vào ProgressRepositoryTest. Docs: docs/REVIEW.md.
 
+## 0.0.12-phase5 (chưa build)
+- Phase 5 / Task 2: tab Từ vựng (tìm kiếm chữ Hán/pinyin/nghĩa, bỏ dấu và số thanh, xếp hạng kết quả; bộ lọc Đã học/Tất cả/Yêu thích; danh sách), màn chi tiết từ (ví dụ, tình trạng học và lịch ôn, thêm/bỏ yêu thích), bảng favorite_word (Room v5 + MIGRATION_4_5), ContentRepository.allVocabulary(), điều hướng word/{id}. Test: VocabularySearchTest, 3 ca yêu thích/thông tin từ trong ProgressRepositoryTest. Docs: docs/VOCABULARY.md.
+

@@ -24,6 +24,7 @@ import com.hanzijourney.app.ui.screens.LearnScreen
 import com.hanzijourney.app.ui.screens.ProfileScreen
 import com.hanzijourney.app.ui.screens.ReviewScreen
 import com.hanzijourney.app.ui.screens.VocabularyScreen
+import com.hanzijourney.app.ui.screens.WordDetailScreen
 
 @Composable
 fun HanziAppRoot() {
@@ -76,7 +77,18 @@ fun HanziAppRoot() {
                     onClose = { navController.popBackStack() }
                 )
             }
-            composable(TopLevelDestination.VOCABULARY.route) { VocabularyScreen() }
+            composable(TopLevelDestination.VOCABULARY.route) {
+                VocabularyScreen(onOpenWord = { id -> navController.navigate("word/$id") })
+            }
+            composable(
+                route = "word/{wordId}",
+                arguments = listOf(navArgument("wordId") { type = NavType.StringType })
+            ) { entry ->
+                WordDetailScreen(
+                    wordId = entry.arguments?.getString("wordId").orEmpty(),
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable(TopLevelDestination.REVIEW.route) { ReviewScreen() }
             composable(TopLevelDestination.PROFILE.route) { ProfileScreen() }
         }

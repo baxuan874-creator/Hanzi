@@ -13,7 +13,7 @@
     <string name="learn_title">Bản đồ hành trình</string>
     <string name="learn_empty">Chưa có chương hay bài học nào. Bản đồ sẽ xuất hiện khi nội dung bài học sẵn sàng.</string>
     <string name="vocabulary_title">Từ vựng</string>
-    <string name="vocabulary_empty">Bạn chưa học từ nào. Từ đã học sẽ hiện ở đây để tra cứu.</string>
+    <string name="vocabulary_empty">Bạn chưa học từ nào. Từ đã học sẽ hiện ở đây; chọn \"Tất cả\" để tra mọi từ có trong app.</string>
     <string name="review_title">Ôn tập</string>
     <string name="review_empty">Chưa có từ nào đến hạn ôn. Từ mới học sẽ đến hạn ôn sau khoảng 10 phút; hãy học thêm bài ở tab Học.</string>
     <string name="profile_title">Hồ sơ</string>
@@ -108,4 +108,25 @@
     <string name="home_review_now">Ôn ngay</string>
     <string name="achievement_reviews_100">100 lượt ôn</string>
     <string name="achievement_reviews_100_hint">Hoàn thành 100 lượt ôn tập.</string>
+
+    <string name="vocab_search_label">Tìm theo chữ Hán, pinyin hoặc nghĩa</string>
+    <string name="vocab_clear">Xóa ô tìm kiếm</string>
+    <string name="vocab_filter_learned">Đã học</string>
+    <string name="vocab_filter_all">Tất cả</string>
+    <string name="vocab_filter_favorites">Yêu thích</string>
+    <string name="vocab_counts">Đã học %1$d / %2$d từ</string>
+    <string name="vocab_no_match">Không tìm thấy từ phù hợp. Thử gõ không dấu hoặc chọn \"Tất cả\".</string>
+    <string name="vocab_no_favorites">Chưa có từ yêu thích. Mở một từ và bấm \"Thêm vào yêu thích\".</string>
+    <string name="vocab_not_learned">Chưa học</string>
+    <string name="vocab_back">Quay lại</string>
+    <string name="vocab_word_missing">Không tìm thấy từ này.</string>
+    <string name="vocab_add_favorite">★ Thêm vào yêu thích</string>
+    <string name="vocab_remove_favorite">★ Bỏ yêu thích</string>
+    <string name="vocab_study_state">Tình trạng học</string>
+    <string name="vocab_state_not_learned">Chưa học. Từ này sẽ vào lịch ôn sau khi bạn hoàn thành bài có từ này.</string>
+    <string name="vocab_state_learned">Đã học.</string>
+    <string name="vocab_review_stats">Đã ôn %1$d lần · chưa nhớ %2$d lần</string>
+    <string name="vocab_due_now">Đến hạn ôn ngay.</string>
+    <string name="vocab_next_due">Lần ôn kế tiếp: %1$s</string>
+    <string name="vocab_draft">Nội dung bản nháp, chưa được người biết tiếng Trung rà soát.</string>
 </resources>
