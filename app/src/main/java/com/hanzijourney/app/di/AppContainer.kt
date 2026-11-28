@@ -1,7 +1,9 @@
 package com.hanzijourney.app.di
 
 import android.content.Context
+import com.hanzijourney.app.data.audio.TtsSpeechPlayer
 import com.hanzijourney.app.data.content.AssetContentSource
+import com.hanzijourney.app.domain.audio.SpeechPlayer
 import com.hanzijourney.app.BuildConfig
 import com.hanzijourney.app.data.content.ContentImporter
 import com.hanzijourney.app.data.content.ContentLoader
@@ -26,5 +28,6 @@ class AppContainer(private val context: Context) {
     val contentLoader: ContentLoader by lazy { ContentLoader(contentAssets, contentImporter, BuildConfig.DEBUG) }
     val progressStore: ProgressStore by lazy { RoomProgressStore(database) }
     val progressRepository: ProgressRepository by lazy { ProgressRepository(progressStore) }
+    val speechPlayer: SpeechPlayer by lazy { TtsSpeechPlayer(context) }
     val settingsRepository: SettingsRepository by lazy { SettingsRepository(context.settingsDataStore) }
 }

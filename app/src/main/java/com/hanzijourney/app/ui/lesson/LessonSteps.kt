@@ -24,6 +24,7 @@ import com.hanzijourney.app.R
 import com.hanzijourney.app.data.content.ExampleDto
 import com.hanzijourney.app.domain.lesson.LessonStep
 import com.hanzijourney.app.ui.components.HanziButton
+import com.hanzijourney.app.ui.components.SpeakButton
 import com.hanzijourney.app.ui.theme.HanziGlyphStyle
 import com.hanzijourney.app.ui.theme.Spacing
 
@@ -54,6 +55,7 @@ internal fun VocabStep(step: LessonStep.Vocab, onNext: () -> Unit) {
                     Text(v.pinyin, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                     Text(v.meaningVi, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                     v.wordType?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                    SpeakButton(text = v.hanzi)
                 }
             }
             if (v.examples.isNotEmpty()) {
@@ -94,6 +96,7 @@ private fun ExampleCard(example: ExampleDto) {
             Text(example.hanzi, style = MaterialTheme.typography.headlineMedium)
             Text(example.pinyin, style = MaterialTheme.typography.bodyLarge)
             Text(example.meaningVi, style = MaterialTheme.typography.bodyLarge)
+            SpeakButton(text = example.hanzi)
         }
     }
 }

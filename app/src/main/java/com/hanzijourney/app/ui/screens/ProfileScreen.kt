@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -72,6 +74,26 @@ fun ProfileScreen(
                         Text(stringResource(labelRes), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
+            }
+        }
+        Card(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large) {
+            Column(modifier = Modifier.padding(Spacing.md)) {
+                Text(stringResource(R.string.profile_sound), style = MaterialTheme.typography.titleMedium)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = Spacing.touchTarget)
+                        .toggleable(
+                            value = settings.soundEnabled,
+                            onValueChange = viewModel::setSoundEnabled,
+                            role = Role.Switch
+                        ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(stringResource(R.string.profile_sound_pronunciation), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Switch(checked = settings.soundEnabled, onCheckedChange = null)
+                }
+                Text(stringResource(R.string.profile_sound_note), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

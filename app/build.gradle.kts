@@ -14,8 +14,8 @@ android {
         applicationId = "com.hanzijourney.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 12
-        versionName = "0.0.12-phase5"
+        versionCode = 13
+        versionName = "0.0.13-phase6"
     }
 
     buildTypes {

@@ -18,6 +18,10 @@ class ProfileViewModel(private val repository: SettingsRepository) : ViewModel()
     val settings: StateFlow<UserSettings> = repository.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UserSettings())
 
+    fun setSoundEnabled(enabled: Boolean) {
+        viewModelScope.launch { repository.setSoundEnabled(enabled) }
+    }
+
     fun setDarkMode(mode: DarkModeSetting) {
         viewModelScope.launch { repository.setDarkMode(mode) }
     }

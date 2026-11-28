@@ -34,6 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hanzijourney.app.HanziApp
 import com.hanzijourney.app.R
 import com.hanzijourney.app.domain.review.ReviewItem
+import com.hanzijourney.app.ui.components.SpeakButton
 import com.hanzijourney.app.ui.theme.HanziGlyphStyle
 import com.hanzijourney.app.ui.theme.Spacing
 import com.hanzijourney.app.ui.vocabulary.WordDetailViewModel
@@ -80,6 +81,7 @@ fun WordDetailScreen(wordId: String, onBack: () -> Unit) {
                         Text(word.pinyin, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                         Text(word.meaningVi, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
                         word.wordType?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                        SpeakButton(text = word.hanzi)
                     }
                 }
 
@@ -100,6 +102,7 @@ fun WordDetailScreen(wordId: String, onBack: () -> Unit) {
                                 Text(ex.hanzi, style = MaterialTheme.typography.headlineMedium)
                                 Text(ex.pinyin, style = MaterialTheme.typography.bodyLarge)
                                 Text(ex.meaningVi, style = MaterialTheme.typography.bodyLarge)
+                                SpeakButton(text = ex.hanzi)
                             }
                         }
                     }

@@ -1,14 +1,19 @@
 # HANDOFF — HANZI JOURNEY
 
 Date: 2026-11-28
-Project version: 0.0.12-phase5
+Project version: 0.0.13-phase6
 
 ## Current phase and task
+- Phase 6 Task 1 (âm thanh TTS) xong về mã, CHƯA build. Phase 5 Task 2 (tab Từ vựng): người dùng báo Actions xanh và đã test xong (29/11/2026).
 - Phase 5, Task 2 xong về mã (chưa xác nhận build): tab Từ vựng (tìm kiếm, bộ lọc, chi tiết, yêu thích). Phase 5 Task 1 (ôn tập): người dùng báo Actions xanh và đã test thành công.
 
 ## Completed
 - Phase 0–2: xong, Actions xanh. Phase 3 Task 1 (trình học v1): Actions xanh, người dùng đã thử bài 004 trên máy (Redmi 15C).
 - Phase 3 Task 2: trộn đáp án (ExerciseOptions + ExerciseOptionsTest), giao diện lớn hơn/đỡ trống (PracticeStep, LessonScreen, LessonSteps, LessonLayout.CenteredScroll), dấu ✓/✗, thanh tiến độ tự vẽ, màu container trong Theme, nền trang trí ScatteredIcons (emoji rải mờ, theo yêu cầu người dùng; bỏ ý tưởng ảnh linh vật).
+
+## Files created / modified (Phase 6 Task 1)
+- Mới: domain/audio/SpeechStatus.kt, data/audio/TtsSpeechPlayer.kt, ui/components/SpeakButton.kt, test domain/audio/SpeechLanguageCheckTest.kt, docs/AUDIO.md.
+- Sửa: AppContainer (speechPlayer), WordDetailScreen, LessonSteps (nút nghe), ProfileViewModel/ProfileScreen (công tắc Âm thanh), AndroidManifest (queries TTS), strings.xml, build.gradle.kts (0.0.13), CHANGELOG.
 
 ## Files created / modified (Phase 5 Task 2)
 - Mới: domain/vocabulary/VocabularySearch.kt, ui/vocabulary/{VocabularyViewModel,WordDetailViewModel}.kt, ui/screens/WordDetailScreen.kt, test domain/vocabulary/VocabularySearchTest.kt, docs/VOCABULARY.md.
@@ -40,6 +45,7 @@ Project version: 0.0.12-phase5
 - Kotlin/Gradle Task 3: CHƯA biên dịch/chạy ở môi trường tạo file (không có Kotlin/Android SDK); chỉ kiểm tra cân bằng ngoặc. Actions sẽ chạy unit test + build.
 
 ## Known issues
+- Phase 6 Task 1: Kotlin CHƯA biên dịch/chạy ở môi trường tạo file; chỉ Actions mới chạy test. Chưa thử TTS trên Redmi 15C: chưa biết máy có giọng tiếng Trung không. ReviewScreen chưa có nút nghe.
 - Migration Room 1→2 chưa có test nâng cấp trên máy (cần instrumented test, dự kiến Phase 7); nếu app crash khi mở sau khi cài đè bản cũ, đó là chỗ đầu tiên cần xem (thử xóa dữ liệu app để xác nhận).
 - Chưa có XP checkpoint, khóa bài theo prerequisite.
 - Migration 4→5 (chỉ thêm bảng favorite_word) chưa test trên máy. Chưa có âm thanh phát âm trong chi tiết từ (Phase 6). Từ điển chỉ có 12 từ của bài mẫu.
@@ -53,7 +59,7 @@ Project version: 0.0.12-phase5
 - Android Native / Kotlin / Compose; Vietnamese-first; gamified UI; HSK 3.0 track; không AI/backend/API trả phí/login/ads/Premium; offline-first.
 
 ## Exact next task
-- Xác nhận Actions xanh cho 0.0.12; cài đè (không crash); tab Từ vựng: lọc Đã học/Tất cả/Yêu thích, gõ "ni hao", "xin chao", "你" đều ra kết quả đúng; mở chi tiết, bật/tắt yêu thích, thoát/mở app còn nguyên. Sau đó Phase 6 (Pinyin, Hanzi và âm thanh): bắt đầu bằng kiểm tra giấy phép dữ liệu nét chữ/âm thanh trước khi tích hợp bất cứ thứ gì.
+- Xác nhận Actions xanh cho 0.0.13; cài đè; mở chi tiết từ và bước học từ, bấm "Nghe" (có tiếng, hoặc hiện thông báo thiếu giọng); tắt công tắc Âm thanh ở Hồ sơ rồi bấm lại (hiện thông báo tắt). Sau đó Phase 6 Task 2: bài luyện Pinyin (thanh điệu, cặp âm dễ nhầm) thuần chữ, không cần âm thanh/giấy phép mới.
 
 ## Context for next Claude session
 Read CLAUDE.md, docs/PRD.md, docs/PHASES.md and this file before changing code.

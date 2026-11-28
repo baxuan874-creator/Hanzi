@@ -129,4 +129,12 @@
     <string name="vocab_due_now">Đến hạn ôn ngay.</string>
     <string name="vocab_next_due">Lần ôn kế tiếp: %1$s</string>
     <string name="vocab_draft">Nội dung bản nháp, chưa được người biết tiếng Trung rà soát.</string>
+    <string name="audio_listen">Nghe</string>
+    <string name="audio_sound_off">Âm thanh đang tắt. Bật lại trong tab Hồ sơ.</string>
+    <string name="audio_no_voice">Máy bạn chưa có giọng đọc tiếng Trung. Hãy tải giọng tiếng Trung (Trung Quốc) trong cài đặt chuyển văn bản thành giọng nói.</string>
+    <string name="audio_open_settings">Mở cài đặt giọng nói</string>
+    <string name="audio_no_engine">Máy bạn không có bộ đọc văn bản thành giọng nói, nên chưa nghe được phát âm.</string>
+    <string name="profile_sound">Âm thanh</string>
+    <string name="profile_sound_pronunciation">Phát âm bằng giọng đọc của máy</string>
+    <string name="profile_sound_note">Đây là giọng đọc tự động của điện thoại, không phải bản thu người thật; chất lượng và thanh điệu có thể khác nhau giữa các máy.</string>
 </resources>
