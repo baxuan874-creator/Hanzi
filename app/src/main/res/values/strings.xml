@@ -146,4 +146,15 @@
     <string name="pinyin_result_score">Đúng %1$d / %2$d câu</string>
     <string name="pinyin_again">Luyện lượt mới</string>
     <string name="pinyin_back">Quay lại</string>
+    <string name="writing_entry">✍ Tập viết chữ này</string>
+    <string name="writing_title">Tập viết: %1$s (chữ %2$d / %3$d)</string>
+    <string name="writing_board_description">Vùng viết chữ, dùng ngón tay để vẽ</string>
+    <string name="writing_stroke_count">Số nét bạn đã vẽ: %1$d</string>
+    <string name="writing_undo">Xoá nét cuối</string>
+    <string name="writing_clear">Xoá hết</string>
+    <string name="writing_hide_guide">Ẩn chữ mẫu (viết theo trí nhớ)</string>
+    <string name="writing_show_guide">Hiện chữ mẫu mờ để tô theo</string>
+    <string name="writing_prev_char">‹ Chữ trước</string>
+    <string name="writing_next_char">Chữ sau ›</string>
+    <string name="writing_note">Đây là bảng tập viết tự do: app chưa chấm đúng/sai và chưa chỉ thứ tự nét. Hãy so với chữ mẫu bằng mắt. Chữ mẫu là font của máy nên hình nét có thể hơi khác chữ viết tay.</string>
 </resources>

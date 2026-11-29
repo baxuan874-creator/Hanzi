@@ -26,6 +26,7 @@ import com.hanzijourney.app.ui.screens.ProfileScreen
 import com.hanzijourney.app.ui.screens.ReviewScreen
 import com.hanzijourney.app.ui.screens.VocabularyScreen
 import com.hanzijourney.app.ui.screens.WordDetailScreen
+import com.hanzijourney.app.ui.screens.WritingScreen
 
 @Composable
 fun HanziAppRoot() {
@@ -90,6 +91,16 @@ fun HanziAppRoot() {
                 arguments = listOf(navArgument("wordId") { type = NavType.StringType })
             ) { entry ->
                 WordDetailScreen(
+                    wordId = entry.arguments?.getString("wordId").orEmpty(),
+                    onBack = { navController.popBackStack() },
+                    onOpenWriting = { id -> navController.navigate("write/$id") }
+                )
+            }
+            composable(
+                route = "write/{wordId}",
+                arguments = listOf(navArgument("wordId") { type = NavType.StringType })
+            ) { entry ->
+                WritingScreen(
                     wordId = entry.arguments?.getString("wordId").orEmpty(),
                     onBack = { navController.popBackStack() }
                 )

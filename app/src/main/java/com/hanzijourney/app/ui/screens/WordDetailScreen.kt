@@ -43,7 +43,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun WordDetailScreen(wordId: String, onBack: () -> Unit) {
+fun WordDetailScreen(wordId: String, onBack: () -> Unit, onOpenWriting: (String) -> Unit) {
     val app = LocalContext.current.applicationContext as HanziApp
     val viewModel: WordDetailViewModel = viewModel(
         key = "word_$wordId",
@@ -90,6 +90,10 @@ fun WordDetailScreen(wordId: String, onBack: () -> Unit) {
                         stringResource(if (state.favorite) R.string.vocab_remove_favorite else R.string.vocab_add_favorite),
                         style = MaterialTheme.typography.titleMedium
                     )
+                }
+
+                OutlinedButton(onClick = { onOpenWriting(wordId) }, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+                    Text(stringResource(R.string.writing_entry), style = MaterialTheme.typography.titleMedium)
                 }
 
                 LearnStateCard(learned = state.learned, review = state.review)

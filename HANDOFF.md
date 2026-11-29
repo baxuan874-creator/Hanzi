@@ -1,9 +1,10 @@
 # HANDOFF — HANZI JOURNEY
 
 Date: 2026-11-28
-Project version: 0.0.14-phase6
+Project version: 0.0.15-phase6
 
 ## Current phase and task
+- Phase 6 Task 3 (bảng tập viết tự do) xong về mã, CHƯA build. Task 1 (TTS) và Task 2 (Pinyin) chờ xác nhận build/thử máy.
 - Phase 6 Task 2 (luyện Pinyin) xong về mã, CHƯA build. Task 1 (TTS) đang chờ người dùng xác nhận build/thử trên máy.
 - Phase 6 Task 1 (âm thanh TTS) xong về mã, CHƯA build. Phase 5 Task 2 (tab Từ vựng): người dùng báo Actions xanh và đã test xong (29/11/2026).
 - Phase 5, Task 2 xong về mã (chưa xác nhận build): tab Từ vựng (tìm kiếm, bộ lọc, chi tiết, yêu thích). Phase 5 Task 1 (ôn tập): người dùng báo Actions xanh và đã test thành công.
@@ -11,6 +12,10 @@ Project version: 0.0.14-phase6
 ## Completed
 - Phase 0–2: xong, Actions xanh. Phase 3 Task 1 (trình học v1): Actions xanh, người dùng đã thử bài 004 trên máy (Redmi 15C).
 - Phase 3 Task 2: trộn đáp án (ExerciseOptions + ExerciseOptionsTest), giao diện lớn hơn/đỡ trống (PracticeStep, LessonScreen, LessonSteps, LessonLayout.CenteredScroll), dấu ✓/✗, thanh tiến độ tự vẽ, màu container trong Theme, nền trang trí ScatteredIcons (emoji rải mờ, theo yêu cầu người dùng; bỏ ý tưởng ảnh linh vật).
+
+## Files created / modified (Phase 6 Task 3)
+- Mới: domain/writing/WritingBoard.kt, ui/writing/WritingViewModel.kt, ui/screens/WritingScreen.kt, test domain/writing/WritingBoardTest.kt, docs/WRITING.md.
+- Sửa: WordDetailScreen (thêm tham số onOpenWriting + nút), HanziAppRoot (route "write/{wordId}"), strings.xml, build.gradle.kts (0.0.15), CHANGELOG.
 
 ## Files created / modified (Phase 6 Task 2)
 - Mới: domain/pinyin/{PinyinData,PinyinTones,PinyinPractice}.kt, ui/pinyin/PinyinPracticeViewModel.kt, ui/screens/PinyinPracticeScreen.kt, test domain/pinyin/PinyinPracticeTest.kt, docs/PINYIN.md.
@@ -50,6 +55,7 @@ Project version: 0.0.14-phase6
 - Kotlin/Gradle Task 3: CHƯA biên dịch/chạy ở môi trường tạo file (không có Kotlin/Android SDK); chỉ kiểm tra cân bằng ngoặc. Actions sẽ chạy unit test + build.
 
 ## Known issues
+- Phase 6 Task 3: Kotlin CHƯA biên dịch; cảm ứng vẽ chưa thử trên máy (nếu cuộn trang giành mất nét vẽ thì xem WritingScreen pointerInput). Không lưu nét khi thoát. Không có dữ liệu/thứ tự nét (cố ý, chờ rà giấy phép).
 - Phase 6 Task 2: Kotlin CHƯA biên dịch. Dữ liệu Pinyin soạn tay chưa có người biết tiếng Trung rà soát. Luyện Pinyin chưa tính XP/lưu kết quả. LearnScreen đổi chữ ký hàm (thêm onOpenPinyin).
 - Phase 6 Task 1: Kotlin CHƯA biên dịch/chạy ở môi trường tạo file; chỉ Actions mới chạy test. Chưa thử TTS trên Redmi 15C: chưa biết máy có giọng tiếng Trung không. ReviewScreen chưa có nút nghe.
 - Migration Room 1→2 chưa có test nâng cấp trên máy (cần instrumented test, dự kiến Phase 7); nếu app crash khi mở sau khi cài đè bản cũ, đó là chỗ đầu tiên cần xem (thử xóa dữ liệu app để xác nhận).
@@ -65,7 +71,7 @@ Project version: 0.0.14-phase6
 - Android Native / Kotlin / Compose; Vietnamese-first; gamified UI; HSK 3.0 track; không AI/backend/API trả phí/login/ads/Premium; offline-first.
 
 ## Exact next task
-- Xác nhận Actions xanh cho 0.0.14; thử nút nghe (Task 1) và luyện Pinyin: tab Học > "Luyện Pinyin", làm đủ 10 câu, xem đúng/sai và điểm, bấm "Luyện lượt mới". Sau đó Phase 6 Task 3: bảng viết chữ (canvas) tự do không cần dữ liệu nét; phần hiển thị thứ tự nét chỉ làm sau khi rà giấy phép từng file dữ liệu.
+- Xác nhận Actions xanh cho 0.0.15; thử vẽ: chi tiết từ > "Tập viết chữ này": vẽ nhiều nét, xoá nét cuối, xoá hết, ẩn/hiện chữ mẫu, từ 2 chữ (vd 你好) chuyển chữ, xoay máy. Sau đó Phase 6 Task 4: rà giấy phép dữ liệu nét (Make Me a Hanzi, Hanzi Writer) và ghi vào THIRD_PARTY_NOTICES, CHỈ tài liệu, chưa tích hợp; rồi đóng Phase 6.
 
 ## Context for next Claude session
 Read CLAUDE.md, docs/PRD.md, docs/PHASES.md and this file before changing code.

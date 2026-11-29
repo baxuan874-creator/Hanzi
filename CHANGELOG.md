@@ -63,3 +63,6 @@
 
 ## 0.0.14-phase6 (chưa build)
 - Phase 6 / Task 2: luyện Pinyin (PinyinData, PinyinTones, PinyinQuestions, PinyinSession, PinyinPracticeScreen + ViewModel); nút vào từ tab Học; route "pinyin"; test PinyinPracticeTest; docs/PINYIN.md.
+
+## 0.0.15-phase6 (chưa build)
+- Phase 6 / Task 3: bảng tập viết tự do (WritingBoard, WritingViewModel, WritingScreen) mở từ chi tiết từ; chữ mẫu mờ bật/tắt; xoá nét/xoá hết; route "write/{wordId}"; test WritingBoardTest; docs/WRITING.md. Không dữ liệu nét, không chấm điểm.
