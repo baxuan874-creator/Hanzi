@@ -21,6 +21,7 @@ import androidx.navigation.navArgument
 import com.hanzijourney.app.ui.lesson.LessonScreen
 import com.hanzijourney.app.ui.screens.HomeScreen
 import com.hanzijourney.app.ui.screens.LearnScreen
+import com.hanzijourney.app.ui.screens.PinyinPracticeScreen
 import com.hanzijourney.app.ui.screens.ProfileScreen
 import com.hanzijourney.app.ui.screens.ReviewScreen
 import com.hanzijourney.app.ui.screens.VocabularyScreen
@@ -66,7 +67,10 @@ fun HanziAppRoot() {
         ) {
             composable(TopLevelDestination.HOME.route) { HomeScreen(onOpenReview = { goToTab(TopLevelDestination.REVIEW.route) }) }
             composable(TopLevelDestination.LEARN.route) {
-                LearnScreen(onOpenLesson = { id -> navController.navigate("lesson/$id") })
+                LearnScreen(
+                    onOpenLesson = { id -> navController.navigate("lesson/$id") },
+                    onOpenPinyin = { navController.navigate("pinyin") }
+                )
             }
             composable(
                 route = "lesson/{lessonId}",
@@ -77,6 +81,7 @@ fun HanziAppRoot() {
                     onClose = { navController.popBackStack() }
                 )
             }
+            composable("pinyin") { PinyinPracticeScreen(onBack = { navController.popBackStack() }) }
             composable(TopLevelDestination.VOCABULARY.route) {
                 VocabularyScreen(onOpenWord = { id -> navController.navigate("word/$id") })
             }

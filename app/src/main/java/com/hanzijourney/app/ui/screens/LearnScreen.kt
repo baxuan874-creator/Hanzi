@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -26,7 +28,18 @@ import com.hanzijourney.app.ui.learn.LearnViewModel
 import com.hanzijourney.app.ui.theme.Spacing
 
 @Composable
-fun LearnScreen(onOpenLesson: (String) -> Unit) {
+fun LearnScreen(onOpenLesson: (String) -> Unit, onOpenPinyin: () -> Unit) {
+    Column(modifier = Modifier.fillMaxSize()) {
+        OutlinedButton(
+            onClick = onOpenPinyin,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.md, vertical = Spacing.sm).heightIn(min = Spacing.touchTarget)
+        ) { Text(stringResource(R.string.pinyin_entry), style = MaterialTheme.typography.titleMedium) }
+        Box(modifier = Modifier.weight(1f)) { LearnContent(onOpenLesson) }
+    }
+}
+
+@Composable
+private fun LearnContent(onOpenLesson: (String) -> Unit) {
     val app = LocalContext.current.applicationContext as HanziApp
     val viewModel: LearnViewModel = viewModel(
         factory = LearnViewModel.factory(app.container.contentRepository, app.container.contentLoader, app.container.progressRepository)

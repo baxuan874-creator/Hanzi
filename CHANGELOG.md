@@ -60,3 +60,6 @@
 
 ## 0.0.13-phase6 (chưa build)
 - Phase 6 / Task 1: phát âm bằng TextToSpeech (SpeechPlayer, TtsSpeechPlayer, SpeakButton) ở chi tiết từ và bài học; công tắc Âm thanh ở Hồ sơ; thông báo fallback khi máy thiếu giọng tiếng Trung; khai báo queries TTS_SERVICE trong manifest; test SpeechLanguageCheckTest; docs/AUDIO.md.
+
+## 0.0.14-phase6 (chưa build)
+- Phase 6 / Task 2: luyện Pinyin (PinyinData, PinyinTones, PinyinQuestions, PinyinSession, PinyinPracticeScreen + ViewModel); nút vào từ tab Học; route "pinyin"; test PinyinPracticeTest; docs/PINYIN.md.
